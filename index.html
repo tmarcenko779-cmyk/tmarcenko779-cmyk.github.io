@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Тренировки с тренером | Онлайн + Курс</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      color: #1e1e2a;
+      line-height: 1.5;
+      background: #f9fafc;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      background: rgba(11, 17, 32, 0.9);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      color: #800020;
+      margin-right: 8px;
+    }
+    .logo span {
+      color: #800020;
+    }
+
+    .nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 28px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav a:hover {
+      color: #800020;
+    }
+
+    /* ======================================== */
+    /* ФОН ДЛЯ HERO (главный заголовок)         */
+    /* ======================================== */
+    .hero {
+      padding: 60px 0 40px;
+      background-image: url('images/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      border-bottom: none;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+      color: white;
+    }
+    .hero-text h1 {
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero-text h1 i {
+      color: #800020;
+    }
+    .hero-text p {
+      font-size: 20px;
+      color: #e2e8f0;
+      margin-bottom: 30px;
+      max-width: 500px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #0b1120;
+      color: white;
+      box-shadow: 0 8px 18px rgba(11,17,32,0.15);
+    }
+    .btn-primary:hover {
+      background: #1e2a44;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #800020;
+      color: white;
+      box-shadow: 0 8px 18px rgba(128,0,32,0.3);
+    }
+    .btn-secondary:hover {
+      background: #a00028;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 40px;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      display: block;
+      border-radius: 40px;
+      border: 3px solid rgba(255,255,255,0.2);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: white;
+    }
+    .section-title i {
+      color: #800020 !important;
+    }
+    .section-sub {
+      font-size: 18px;
+      color: #cbd5e1;
+      margin-bottom: 40px;
+    }
+
+    /* ======================================== */
+    /* ФОН ДЛЯ СЕКЦИИ "ОНЛАЙН-ТРЕНИРОВКИ"        */
+    /* ======================================== */
+    #online {
+      background-image: url('images/online-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    #online::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    #online .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ======================================== */
+    /* ФОН ДЛЯ СЕКЦИИ "КУРС «8 ТРЕНИРОВОК»"     */
+    /* ======================================== */
+    #course {
+      background-image: url('images/course-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    #course::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    #course .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ======================================== */
+    /* ФОН ДЛЯ СЕКЦИИ "ЗАПИШИСЬ НА ТРЕНИРОВКУ"  */
+    /* ======================================== */
+    #contact {
+      background-image: url('images/contact-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      padding: 60px 0;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+
+    #contact .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ======================================== */
+    /* КАРТОЧКИ (полупрозрачные)                */
+    /* ======================================== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(5px);
+      border-radius: 28px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .card i {
+      font-size: 40px;
+      color: #800020;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #1e1e2a;
+    }
+    .card p {
+      color: #475569;
+      margin-bottom: 20px;
+    }
+    .card .price {
+      font-weight: 700;
+      font-size: 28px;
+      color: #0b1120;
+      margin: 16px 0 12px;
+    }
+    .card .price small {
+      font-size: 16px;
+      font-weight: 400;
+      color: #64748b;
+    }
+    .card .btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    /* ======================================== */
+    /* ПРЕИМУЩЕСТВА КУРСА                        */
+    /* ======================================== */
+    .course-features {
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(5px);
+      border-radius: 28px;
+      padding: 30px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 20px;
+    }
+    .course-features .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      color: #1e1e2a;
+    }
+    .course-features .item i {
+      color: #800020;
+      font-size: 24px;
+      width: 30px;
+    }
+
+    /* ======================================== */
+    /* СЕКЦИЯ С КНОПКАМИ (на фоне)              */
+    /* ======================================== */
+    .form-section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 50px 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .form-section .section-title {
+      color: white;
+      margin-bottom: 10px;
+    }
+    .form-section .section-sub {
+      color: #e2e8f0;
+      margin-bottom: 35px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .btn-large {
+      font-size: 22px;
+      padding: 20px 50px;
+      min-width: 250px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-google {
+      background: #800020;
+      color: white;
+      box-shadow: 0 8px 25px rgba(128,0,32,0.4);
+    }
+    .btn-google:hover {
+      background: #a00028;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(128,0,32,0.5);
+    }
+
+    .btn-telegram {
+      background: #0b1120;
+      color: white;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .btn-telegram:hover {
+      background: #1e2a44;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .form-section .footer-note {
+      margin-top: 30px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    /* ======================================== */
+    /* ПОДВАЛ                                    */
+    /* ======================================== */
+    .footer {
+      background: #0b1120;
+      color: #94a3b8;
+      padding: 30px 0;
+      border-top: 1px solid #1e293b;
+    }
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+    .footer a:hover {
+      color: #800020;
+    }
+
+    /* ========================================================== */
+    /* 📱 АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ — ПРАВИЛЬНАЯ РАБОТА С ФОНАМИ   */
+    /* ========================================================== */
+
+    /* Для телефонов до 768px */
+    @media (max-width: 768px) {
+
+      /* Отключаем фиксацию фона у ВСЕХ секций — так фото не обрезаются */
+      .hero,
+      #online,
+      #course,
+      #contact {
+        background-attachment: scroll !important;
+        background-size: cover !important;
+        background-position: center !important;
+      }
+
+      /* Шапка */
+      .header .container {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav a {
+        margin: 0 12px;
+        font-size: 16px;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 40px 0 30px;
+      }
+      .hero-text h1 {
+        font-size: 32px;
+      }
+      .hero-text p {
+        font-size: 17px;
+      }
+      .hero-image img {
+        height: 250px;
+        border-radius: 30px;
+      }
+
+      /* Заголовки */
+      .section-title {
+        font-size: 28px;
+      }
+      .section-sub {
+        font-size: 16px;
+      }
+
+      /* Карточки */
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .card {
+        padding: 24px 18px;
+      }
+      .card .price {
+        font-size: 24px;
+      }
+
+      /* Преимущества курса */
+      .course-features {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 12px;
+      }
+
+      /* Секция с кнопками */
+      #contact {
+        padding: 40px 0;
+      }
+      .form-section {
+        padding: 30px 20px;
+        border-radius: 30px;
+      }
+      .form-section .section-title {
+        font-size: 24px;
+      }
+
+      .button-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      .btn-large {
+        font-size: 18px;
+        padding: 16px 30px;
+        min-width: 200px;
+        width: 100%;
+        max-width: 320px;
+      }
+
+      /* Подвал */
+      .footer .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .footer a {
+        margin: 0 10px;
+      }
+    }
+
+    /* ======================================== */
+    /* ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ (до 480px)  */
+    /* ======================================== */
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 26px;
+      }
+      .btn {
+        font-size: 15px;
+        padding: 12px 24px;
+      }
+      .hero-image img {
+        height: 200px;
+      }
+      .section-title {
+        font-size: 22px;
+      }
+      .card h3 {
+        font-size: 20px;
+      }
+      .btn-large {
+        font-size: 16px;
+        padding: 14px 20px;
+      }
+    }
+
+    /* ======================================== */
+    /* ДЛЯ ПЛАНШЕТОВ (769px — 1024px)           */
+    /* ======================================== */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .hero-image img {
+        height: 280px;
+      }
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="logo"><i class="fas fa-dumbbell"></i>Trener<span>Tat</span></div>
+    <div class="nav">
+      <a href="#online">Онлайн</a>
+      <a href="#course">Курс</a>
+      <a href="#contact">Связаться</a>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================== -->
+<!-- HERO С ФОНОМ                              -->
+<!-- ======================================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1><i class="fas fa-bolt"></i> Тренируйся <br>с лучшим тренером</h1>
+      <p>Онлайн-занятия в прямом эфире или готовый курс из 8 тренировок — выбирай свой формат и достигай целей.</p>
+      <div class="hero-buttons">
+        <a href="#online" class="btn btn-primary"><i class="fas fa-video"></i> Онлайн-тренировка</a>
+        <a href="#course" class="btn btn-secondary"><i class="fas fa-list-check"></i> Курс из 8</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/trainer.jpg" alt="Ваш тренер">
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== -->
+<!-- СЕКЦИЯ "ОНЛАЙН-ТРЕНИРОВКИ" С ФОНОМ      -->
+<!-- ======================================== -->
+<section id="online">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-wifi"></i> Онлайн-тренировки</h2>
+    <p class="section-sub">Живые занятия с обратной связью. Подключись из любой точки мира.</p>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-calendar-check"></i>
+        <h3>Разовая сессия</h3>
+        <p>Индивидуальная онлайн-тренировка 60 мин. Полный разбор техники.</p>
+        <div class="price">1 000 ₽ <small>/ занятие</small></div>
+        <a href="#contact" class="btn btn-primary">Записаться</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-clock"></i>
+        <h3>Абонемент на 8 занятий</h3>
+        <p>8 индивидуальных онлайн-тренировок с персональным планом.</p>
+        <div class="price">5 000 ₽</div>
+        <a href="#contact" class="btn btn-primary">Купить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== -->
+<!-- СЕКЦИЯ "КУРС «8 ТРЕНИРОВОК»" С ФОНОМ    -->
+<!-- ======================================== -->
+<section id="course">
+  <div class="container">
+    <h2 class="section-title"><i class="fas fa-layer-group"></i> Курс «8 тренировок»</h2>
+    <p class="section-sub">Системный подход — 8 занятий, которые изменят твое тело и привычки.</p>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-route"></i>
+        <h3>Полный курс</h3>
+        <p>8 структурированных тренировок + разбор питания + чат с тренером.</p>
+        <div class="price">7 000 ₽ <small>вместо 10 000</small></div>
+        <a href="#contact" class="btn btn-secondary">Купить курс</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-video"></i>
+        <h3>Доступ к записям</h3>
+        <p>Все 8 тренировок в записи с подробными комментариями. Занимайся в своём темпе.</p>
+        <div class="price">6 000 ₽</div>
+        <a href="#contact" class="btn btn-primary">Доступ</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Курс + поддержка</h3>
+        <p>8 тренировок + 3 персональные онлайн-консультации и проверка техники.</p>
+        <div class="price">9 000 ₽</div>
+        <a href="#contact" class="btn btn-primary">Выбрать</a>
+      </div>
+    </div>
+    <div class="course-features">
+      <div class="item"><i class="fas fa-check-circle"></i> Прогрессивная нагрузка</div>
+      <div class="item"><i class="fas fa-check-circle"></i> Видео с пояснениями</div>
+      <div class="item"><i class="fas fa-check-circle"></i> Чат с тренером</div>
+      <div class="item"><i class="fas fa-check-circle"></i> Домашние задания</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================== -->
+<!-- СЕКЦИЯ "ЗАПИШИСЬ НА ТРЕНИРОВКУ" С ФОНОМ -->
+<!-- ======================================== -->
+<section id="contact">
+  <div class="container">
+    <div class="form-section">
+      <h2 class="section-title">
+        <i class="fas fa-paper-plane" style="color: #800020; margin-right: 10px;"></i>Запишись на тренировку
+      </h2>
+      <p class="section-sub">
+        Выберите удобный способ, чтобы начать заниматься
+      </p>
+
+      <div class="button-group">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdeKV1SI4tSopxKlctREKuTA35b9pZe-xaHDrqeDl4MImQ-ug/viewform?usp=publish-editor"
+           target="_blank"
+           class="btn-large btn-google">
+          <i class="fas fa-edit"></i> Попробовать
+        </a>
+        <a href="https://t.me/trenertat"
+           target="_blank"
+           class="btn-large btn-telegram">
+          <i class="fab fa-telegram"></i> Записаться в Telegram
+        </a>
+      </div>
+
+      <p class="footer-note">
+        <i class="fas fa-lock" style="margin-right: 6px;"></i> Ваши данные надёжно защищены
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div>
+      <i class="fas fa-dumbbell" style="color: #800020;"></i> TrenerTat &nbsp;|&nbsp; © 2026
+    </div>
+    <div>
+      <a href="https://www.instagram.com/trenertat?igsh=MTd5MGQ1bWV3Mmxycg%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://t.me/trenertat" target="_blank"><i class="fab fa-telegram"></i></a>
+      <a href="#">Политика</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
